@@ -55,11 +55,11 @@ struct TestContext {
     }
 };
 
-// Макрос для запуска тестов
-#define RUN_TEST(name, func) \
+// Вариадический макрос: запятые внутри лямбды не ломают разбор аргументов.
+#define RUN_TEST(name, ...) \
     do { \
         test_utils::TestContext ctx{name, failures, checks}; \
-        func(ctx); \
+        __VA_ARGS__(ctx); \
     } while(0)
 
 } // namespace test_utils

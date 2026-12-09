@@ -4,14 +4,6 @@
 #include <cmath>
 #include <limits>
 
-// Исправленный макрос (вариадический, чтобы не ломался на запятых в лямбдах)
-#define RUN_TEST(name, ...)                                  \
-    do                                                       \
-    {                                                        \
-        test_utils::TestContext ctx{name, failures, checks}; \
-        __VA_ARGS__(ctx);                                    \
-    } while (0)
-
 int main()
 {
     int failures = 0;
