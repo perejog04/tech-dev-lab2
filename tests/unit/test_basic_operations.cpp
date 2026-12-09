@@ -72,9 +72,9 @@ int main() {
     });
 
     if (failures == 0) {
-        std::cout << "✓ Все тесты базовых операций прошли: " << checks << " проверок\n";
+        std::cout << "Все тесты базовых операций прошли: " << checks << " проверок\n";
     } else {
-        std::cerr << "✗ " << failures << " проверок не прошли из " << checks << "\n";
+        std::cerr << failures << " проверок не прошли из " << checks << "\n";
     }
 
     return failures == 0 ? 0 : 1;
