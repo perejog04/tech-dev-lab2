@@ -1,3 +1,9 @@
+/**
+* @file main.cpp
+* @brief Точка входа консольного калькулятора
+* @author ReactiveDog
+*/
+
 #include "calc.h"
 #include <iostream>
 #include <string>

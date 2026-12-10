@@ -1,3 +1,9 @@
+/**
+* @file test_advanced_operations.cpp
+* @brief Модульные тесты продвинутых операций
+* @author ReactiveDog
+*/
+
 #include "../utils/test_utils.h"
 #include "../../src/calc.h"
 #include <iostream>

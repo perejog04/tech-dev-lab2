@@ -1,3 +1,9 @@
+/**
+* @file test_boundary_conditions.cpp
+* @brief Тесты граничных случаев и экстремальных значений
+* @author ReactiveDog
+*/
+
 #include "../utils/test_utils.h"
 #include "../../src/calc.h"
 #include <iostream>

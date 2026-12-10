@@ -1,3 +1,9 @@
+/**
+* @file calc.h
+* @brief Объявления функций калькулятора
+* @author ReactiveDog
+*/
+
 #pragma once
 #include <optional>
 #include <string>

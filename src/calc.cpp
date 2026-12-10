@@ -1,3 +1,9 @@
+/**
+* @file calc.cpp
+* @brief Реализация математических операций калькулятора
+* @author ReactiveDog
+*/
+
 #include "calc.h"
 #include <cmath>
 #include <sstream>

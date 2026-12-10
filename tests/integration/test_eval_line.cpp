@@ -1,3 +1,9 @@
+/**
+* @file test_eval_line.cpp
+* @brief Интеграционные тесты разбора выражений eval_line
+* @author ReactiveDog
+*/
+
 #include "../utils/test_utils.h"
 #include "../../src/calc.h"
 #include <iostream>
