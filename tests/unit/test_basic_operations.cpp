@@ -1,3 +1,9 @@
+/**
+* @file test_basic_operations.cpp
+* @brief Модульные тесты базовых операций
+* @author ReactiveDog
+*/
+
 #include "../utils/test_utils.h"
 #include "../../src/calc.h"
 #include <iostream>

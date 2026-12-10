@@ -1,3 +1,9 @@
+/**
+* @file test_utils.h
+* @brief Утилиты для модульного тестирования
+* @author ReactiveDog
+*/
+
 #pragma once
 #include <cmath>
 #include <iostream>
