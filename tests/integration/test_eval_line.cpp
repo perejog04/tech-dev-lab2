@@ -23,6 +23,37 @@ int main() {
         ctx.expect_optional_equal(eval_line("16 l 2"), 4.0);
     });
 
+    RUN_TEST("eval_line_square_root", [](test_utils::TestContext& ctx) {
+        ctx.expect_optional_equal(eval_line("sqrt 4"), 2.0);
+        ctx.expect_optional_equal(eval_line("sqrt 9"), 3.0);
+        ctx.expect_optional_equal(eval_line("sqrt 2.25"), 1.5);
+        ctx.expect_optional_equal(eval_line("sqrt 0"), 0.0);
+        ctx.expect_optional_equal(eval_line("  sqrt  16  "), 4.0);
+    });
+
+    RUN_TEST("eval_line_square_root_invalid", [](test_utils::TestContext& ctx) {
+        ctx.expect_nullopt(eval_line("sqrt -1"));      // Корень из отрицательного числа
+        ctx.expect_nullopt(eval_line("sqrt -4"));
+        ctx.expect_nullopt(eval_line("sqrt"));         // Нет значения
+        ctx.expect_nullopt(eval_line("sqrt 4 + 2"));   // Лишние символы
+    });
+
+    RUN_TEST("eval_line_factorial", [](test_utils::TestContext& ctx) {
+        ctx.expect_optional_equal(eval_line("factorial 0"), 1.0);
+        ctx.expect_optional_equal(eval_line("factorial 1"), 1.0);
+        ctx.expect_optional_equal(eval_line("factorial 5"), 120.0);
+        ctx.expect_optional_equal(eval_line("factorial 10"), 3628800.0);
+        ctx.expect_optional_equal(eval_line("  factorial  6  "), 720.0);
+    });
+
+    RUN_TEST("eval_line_factorial_invalid", [](test_utils::TestContext& ctx) {
+        ctx.expect_nullopt(eval_line("factorial -1"));   // Отрицательное число
+        ctx.expect_nullopt(eval_line("factorial 1.5"));  // Нецелое число
+        ctx.expect_nullopt(eval_line("factorial 171"));  // Слишком большое число
+        ctx.expect_nullopt(eval_line("factorial"));      // Нет значения
+        ctx.expect_nullopt(eval_line("factorial 5 2"));  // Лишние символы
+    });
+
     RUN_TEST("eval_line_negative_numbers", [](test_utils::TestContext& ctx) {
         ctx.expect_optional_equal(eval_line("-3 + 4"), 1.0);
         ctx.expect_optional_equal(eval_line("5 - -2"), 7.0);

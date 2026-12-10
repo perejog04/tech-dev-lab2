@@ -3,8 +3,8 @@
 #include <string>
 
 int main(){
-    std::cout << "Введите выражение в формате \"A <op> B\"\n";
-    std::cout << "Поддерживаемые операции:\n";
+    std::cout << "Введите выражение в формате \"A <op> B\" или \"op A\"\n";
+    std::cout << "Поддерживаемые бинарные операции:\n";
     std::cout << "  +  сложение (A + B)\n";
     std::cout << "  -  вычитание (A - B)\n";
     std::cout << "  *  умножение (A * B)\n";
@@ -12,10 +12,15 @@ int main(){
     std::cout << "  %  остаток от деления (fmod)\n";
     std::cout << "  ^  возведение в степень (pow)\n";
     std::cout << "  l  логарифм по основанию B (log_B A)\n";
+    std::cout << "Поддерживаемые унарные операции:\n";
+    std::cout << "  sqrt A       квадратный корень\n";
+    std::cout << "  factorial A  факториал целого A\n";
     std::cout << "Ограничения:\n";
     std::cout << "  для / и % требуется B != 0\n";
     std::cout << "  для ^ и l результат должен быть конечным\n";
     std::cout << "  для l дополнительно A > 0, B > 0 и B != 1\n";
+    std::cout << "  для sqrt требуется A >= 0\n";
+    std::cout << "  для factorial требуется целое A, 0 <= A <= 170\n";
     std::cout << "> " << std::flush;
 
     std::string line;
