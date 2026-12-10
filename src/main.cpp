@@ -14,13 +14,13 @@ int main(){
     std::cout << "  l  логарифм по основанию B (log_B A)\n";
     std::cout << "Поддерживаемые унарные операции:\n";
     std::cout << "  sqrt A       квадратный корень\n";
-    std::cout << "  factorial A  факториал целого A\n";
+    std::cout << "  factorial A  факториал A (допускается дробная часть в пределах 1e-6)\n";
     std::cout << "Ограничения:\n";
     std::cout << "  для / и % требуется B != 0\n";
     std::cout << "  для ^ и l результат должен быть конечным\n";
     std::cout << "  для l дополнительно A > 0, B > 0 и B != 1\n";
     std::cout << "  для sqrt требуется A >= 0\n";
-    std::cout << "  для factorial требуется целое A, 0 <= A <= 170\n";
+    std::cout << "  для factorial требуется A >= 0 и A <= 170\n";
     std::cout << "> " << std::flush;
 
     std::string line;

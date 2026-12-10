@@ -2,6 +2,7 @@
 #include "../../src/calc.h"
 #include <iostream>
 #include <cmath>
+#include <limits>
 
 int main() {
     int failures = 0;
@@ -164,6 +165,18 @@ int main() {
         ctx.expect_optional_equal(factorial(15.0), 1307674368000.0); // 15! = 1307674368000
         ctx.expect_nullopt(factorial(171.0));    // Слишком большое число
         ctx.expect_nullopt(factorial(200.0));    // Слишком большое число
+    });
+
+    RUN_TEST("factorial_near_integer", [](test_utils::TestContext& ctx) {
+        // Допуск 1e-6: числа, близкие к целым, округляются
+        ctx.expect_optional_equal(factorial(5.0000001), 120.0); // округляется до 5! = 120
+        ctx.expect_optional_equal(factorial(4.9999999), 120.0); // округляется до 5! = 120
+        ctx.expect_optional_equal(factorial(0.0000001), 1.0);   // округляется до 0! = 1
+    });
+
+    RUN_TEST("factorial_nan_infinity", [](test_utils::TestContext& ctx) {
+        ctx.expect_nullopt(factorial(std::numeric_limits<double>::quiet_NaN()));
+        ctx.expect_nullopt(factorial(std::numeric_limits<double>::infinity()));
     });
 
     if (failures == 0) {

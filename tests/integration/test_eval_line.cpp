@@ -35,6 +35,7 @@ int main() {
         ctx.expect_nullopt(eval_line("sqrt -1"));      // Корень из отрицательного числа
         ctx.expect_nullopt(eval_line("sqrt -4"));
         ctx.expect_nullopt(eval_line("sqrt"));         // Нет значения
+        ctx.expect_nullopt(eval_line("sqrt nan"));     // NaN недопустим
         ctx.expect_nullopt(eval_line("sqrt 4 + 2"));   // Лишние символы
     });
 
@@ -43,6 +44,7 @@ int main() {
         ctx.expect_optional_equal(eval_line("factorial 1"), 1.0);
         ctx.expect_optional_equal(eval_line("factorial 5"), 120.0);
         ctx.expect_optional_equal(eval_line("factorial 10"), 3628800.0);
+        ctx.expect_optional_equal(eval_line("factorial 5.0000001"), 120.0); // Допуск 1e-6
         ctx.expect_optional_equal(eval_line("  factorial  6  "), 720.0);
     });
 
@@ -51,6 +53,7 @@ int main() {
         ctx.expect_nullopt(eval_line("factorial 1.5"));  // Нецелое число
         ctx.expect_nullopt(eval_line("factorial 171"));  // Слишком большое число
         ctx.expect_nullopt(eval_line("factorial"));      // Нет значения
+        ctx.expect_nullopt(eval_line("factorial nan"));  // NaN недопустим
         ctx.expect_nullopt(eval_line("factorial 5 2"));  // Лишние символы
     });
 
